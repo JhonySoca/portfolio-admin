@@ -1,0 +1,84 @@
+// ═══════════════════════════════════════════════════════════════════
+//  Tipos de TypeScript: describen cómo es cada fila de las tablas de
+//  Supabase. Si usas un campo que no existe, el editor te avisa.
+// ═══════════════════════════════════════════════════════════════════
+
+export interface Project {
+  id: number;
+  title: string;
+  description: string;
+  cover_image: string | null;
+  gallery: string[];
+  technologies: string[];
+  features: string[];
+  live_demo_url: string | null;
+  github_url: string | null;
+  sort_order: number;
+  created_at: string;
+}
+
+export interface Infrastructure {
+  id: number;
+  title: string;
+  category: string;
+  summary: string;
+  location: string | null;
+  role: string | null;
+  tools: string[];
+  highlights: string[];
+  cover_image: string | null;
+  media: string[];
+  sort_order: number;
+  created_at: string;
+}
+
+export interface Stack {
+  id: number;
+  name: string;
+  icon: string | null;
+  sort_order: number;
+  created_at: string;
+}
+
+export interface Certificate {
+  id: number;
+  title: string;
+  issuer: string | null;
+  image: string | null;
+  sort_order: number;
+  created_at: string;
+}
+
+export interface Experience {
+  id: number;
+  company: string;
+  position: string;
+  start_date: string | null;
+  end_date: string | null;
+  location: string | null;
+  responsibilities: string[];
+  sort_order: number;
+  created_at: string;
+}
+
+export interface Profile {
+  id: 1;
+  full_name: string | null;
+  headline: string | null;
+  home_description: string | null;
+  about_text: string | null;
+  profile_photo: string | null;
+  cv_file: string | null;
+  github_url: string | null;
+  linkedin_url: string | null;
+  years_experience: number;
+  updated_at: string;
+}
+
+// Nombres de las tablas que se pueden contar en el dashboard
+export type ContentTable =
+  | "projects"
+  | "infrastructure"
+  | "stacks"
+  | "certificates"
+  | "experiences";

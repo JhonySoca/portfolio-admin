@@ -24,10 +24,11 @@ export async function updateSession(request: NextRequest) {
     }
   );
 
-  // getUser() valida la sesión con el servidor de Supabase (no confía solo en la cookie)
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  // getClaims() verifica la firma del token de sesión AQUÍ MISMO, con las claves públicas
+  // de Supabase (se descargan una vez y se guardan). Es seguro y evita un viaje de red
+  // en cada página, que con getUser() se hacía siempre.
+  const { data } = await supabase.auth.getClaims();
+  const user = data?.claims;
 
   const isLoginPage = request.nextUrl.pathname.startsWith("/login");
 

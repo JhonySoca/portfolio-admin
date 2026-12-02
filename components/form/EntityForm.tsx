@@ -7,7 +7,8 @@
 // NO borre lo que escribiste si hay un error de validación.
 import Link from "next/link";
 import { createContext, useCallback, useContext, useState, useTransition } from "react";
-import { Loader2, Save } from "lucide-react";
+import { Loader2 } from "lucide-react";
+import { btnPrimary, btnSecondary } from "@/lib/ui";
 import type { FormState } from "@/lib/form";
 
 interface FormContextValue {
@@ -64,20 +65,20 @@ export default function EntityForm({
     <FormContext.Provider value={{ fieldErrors: state.fieldErrors ?? {}, setUploading }}>
       <form onSubmit={handleSubmit} noValidate className="space-y-6">
         {state.error && (
-          <p role="alert" className="rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300">
+          <p role="alert" className="rounded-2xl bg-rose px-4 py-3 text-sm text-rose-ink">
             {state.error}
           </p>
         )}
 
-        <div className="space-y-6 rounded-xl border border-slate-800 bg-slate-900/50 p-5 sm:p-6">
+        <div className="space-y-7 rounded-4xl border border-line bg-card p-5 sm:p-8">
           {children}
         </div>
 
-        <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+        <div className="sticky bottom-4 z-10 flex flex-col-reverse gap-2 rounded-full sm:flex-row sm:justify-end">
           {cancelHref && (
             <Link
               href={cancelHref}
-              className="rounded-lg border border-slate-700 px-5 py-2.5 text-center text-sm font-medium text-slate-300 transition hover:bg-slate-800"
+              className={`${btnSecondary} shadow-sm`}
             >
               Cancelar
             </Link>
@@ -85,9 +86,9 @@ export default function EntityForm({
           <button
             type="submit"
             disabled={pending || isUploading}
-            className="flex items-center justify-center gap-2 rounded-lg bg-violet-600 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-violet-500 disabled:cursor-not-allowed disabled:opacity-60"
+            className={`${btnPrimary} min-w-40 shadow-[0_8px_24px_-8px_rgba(13,13,16,0.5)]`}
           >
-            {pending ? <Loader2 className="size-4 animate-spin" /> : <Save className="size-4" />}
+            {(pending || isUploading) && <Loader2 className="size-4 animate-spin" />}
             {pending ? "Guardando..." : isUploading ? "Subiendo archivos..." : submitLabel}
           </button>
         </div>

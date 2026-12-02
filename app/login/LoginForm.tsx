@@ -1,9 +1,13 @@
 "use client";
 import { useActionState } from "react";
-import { Loader2, LockKeyhole, Mail } from "lucide-react";
+import { Loader2 } from "lucide-react";
 import { login, type LoginState } from "./actions";
+import { btnPrimary } from "@/lib/ui";
 
 const initialState: LoginState = {};
+
+const input =
+  "mt-2 w-full rounded-xl border border-transparent bg-field px-3.5 py-3 text-[15px] text-ink placeholder:text-faint outline-none transition focus:border-accent/40 focus:bg-card focus:ring-4 focus:ring-accent/10";
 
 export default function LoginForm() {
   // useActionState conecta el formulario con la Server Action y nos da
@@ -11,48 +15,24 @@ export default function LoginForm() {
   const [state, formAction, pending] = useActionState(login, initialState);
 
   return (
-    <form action={formAction} className="mt-8 space-y-4">
+    <form action={formAction} className="mt-8 space-y-5">
       <label className="block">
-        <span className="text-sm font-medium text-slate-300">Correo</span>
-        <div className="mt-1.5 flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-900 px-3 focus-within:border-violet-500 focus-within:ring-2 focus-within:ring-violet-500/30">
-          <Mail className="size-4 text-slate-500" />
-          <input
-            type="email"
-            name="email"
-            required
-            autoComplete="email"
-            placeholder="tu@correo.com"
-            className="w-full bg-transparent py-2.5 text-slate-100 placeholder-slate-500 outline-none"
-          />
-        </div>
+        <span className="text-sm font-medium">Correo</span>
+        <input type="email" name="email" required autoComplete="email" placeholder="tu@correo.com" className={input} />
       </label>
 
       <label className="block">
-        <span className="text-sm font-medium text-slate-300">Contraseña</span>
-        <div className="mt-1.5 flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-900 px-3 focus-within:border-violet-500 focus-within:ring-2 focus-within:ring-violet-500/30">
-          <LockKeyhole className="size-4 text-slate-500" />
-          <input
-            type="password"
-            name="password"
-            required
-            autoComplete="current-password"
-            placeholder="••••••••"
-            className="w-full bg-transparent py-2.5 text-slate-100 placeholder-slate-500 outline-none"
-          />
-        </div>
+        <span className="text-sm font-medium">Contraseña</span>
+        <input type="password" name="password" required autoComplete="current-password" placeholder="••••••••" className={input} />
       </label>
 
       {state.error && (
-        <p role="alert" className="rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-red-300">
+        <p role="alert" className="rounded-2xl bg-rose px-4 py-3 text-sm text-rose-ink">
           {state.error}
         </p>
       )}
 
-      <button
-        type="submit"
-        disabled={pending}
-        className="flex w-full items-center justify-center gap-2 rounded-lg bg-violet-600 py-2.5 font-medium text-white transition hover:bg-violet-500 disabled:cursor-not-allowed disabled:opacity-60"
-      >
+      <button type="submit" disabled={pending} className={`${btnPrimary} mt-2 h-12 w-full`}>
         {pending && <Loader2 className="size-4 animate-spin" />}
         {pending ? "Ingresando..." : "Iniciar sesión"}
       </button>

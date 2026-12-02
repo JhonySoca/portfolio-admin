@@ -4,6 +4,7 @@
 import { useRef, useState } from "react";
 import { ArrowDown, ArrowUp, Plus, X } from "lucide-react";
 import { FieldWrapper, inputClass } from "./Fields";
+import { btnIcon } from "@/lib/ui";
 
 interface Item {
   key: number;
@@ -52,8 +53,7 @@ export default function ListField({
       return next;
     });
 
-  const iconBtn =
-    "rounded-md p-1.5 text-slate-500 transition hover:bg-slate-800 hover:text-slate-200 disabled:opacity-30 disabled:hover:bg-transparent";
+  const iconBtn = btnIcon;
 
   return (
     <FieldWrapper name={name} label={label} hint={hint} required={required}>
@@ -76,7 +76,7 @@ export default function ListField({
                 className={inputClass}
               />
             )}
-            <div className="flex shrink-0 items-center pt-1">
+            <div className="flex shrink-0 items-center pt-1.5">
               <button type="button" onClick={() => move(index, -1)} disabled={index === 0} className={iconBtn} aria-label="Subir">
                 <ArrowUp className="size-4" />
               </button>
@@ -86,7 +86,7 @@ export default function ListField({
               <button
                 type="button"
                 onClick={() => remove(item.key)}
-                className="rounded-md p-1.5 text-slate-500 transition hover:bg-red-500/10 hover:text-red-400"
+                className={`${btnIcon} hover:bg-rose hover:text-rose-ink`}
                 aria-label="Quitar"
               >
                 <X className="size-4" />
@@ -108,12 +108,12 @@ export default function ListField({
               }
             }}
             placeholder={placeholder}
-            className={`${inputClass} border-dashed`}
+            className={`${inputClass} border-dashed !border-line bg-transparent focus:bg-card`}
           />
           <button
             type="button"
             onClick={add}
-            className="flex shrink-0 items-center gap-1 rounded-lg border border-slate-700 px-3 text-sm text-slate-300 transition hover:bg-slate-800"
+            className="flex shrink-0 items-center gap-1.5 rounded-xl bg-field px-3.5 text-sm font-medium text-ink transition hover:bg-line"
           >
             <Plus className="size-4" /> Agregar
           </button>

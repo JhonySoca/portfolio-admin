@@ -15,14 +15,16 @@ export default async function PanelLayout({ children }: { children: React.ReactN
   if (!session.isAdmin) {
     return (
       <main className="flex min-h-dvh items-center justify-center px-4">
-        <div className="max-w-sm text-center">
-          <ShieldAlert className="mx-auto size-10 text-red-400" />
-          <h1 className="mt-4 text-xl font-bold text-white">Acceso denegado</h1>
-          <p className="mt-2 text-sm text-slate-400">
+        <div className="w-full max-w-sm rounded-4xl border border-line bg-card p-8 text-center">
+          <span className="mx-auto flex size-12 items-center justify-center rounded-2xl bg-rose text-rose-ink">
+            <ShieldAlert className="size-6" />
+          </span>
+          <h1 className="mt-5 text-xl font-semibold tracking-tight">Acceso denegado</h1>
+          <p className="mt-2 text-sm text-muted">
             La cuenta {session.email} no tiene permisos de administrador.
           </p>
           <form action={logout} className="mt-6">
-            <button className="rounded-lg bg-slate-800 px-4 py-2 text-sm text-white hover:bg-slate-700">
+            <button className="h-11 w-full rounded-full bg-ink text-sm font-medium text-white hover:bg-ink/85">
               Cerrar sesión
             </button>
           </form>
@@ -34,8 +36,8 @@ export default async function PanelLayout({ children }: { children: React.ReactN
   return (
     <div className="min-h-dvh">
       <Sidebar email={session.email} />
-      <main className="lg:pl-64">
-        <div className="mx-auto max-w-6xl px-4 py-6 sm:px-8 sm:py-10">{children}</div>
+      <main className="lg:pl-[100px]">
+        <div className="mx-auto max-w-[1280px] px-4 py-6 sm:px-6 lg:py-8 lg:pr-8">{children}</div>
       </main>
     </div>
   );

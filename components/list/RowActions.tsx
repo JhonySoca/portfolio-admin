@@ -1,9 +1,10 @@
 "use client";
-// Botones de cada fila: subir, bajar, editar y eliminar.
+// Botones de cada elemento: mover antes/después, editar y eliminar.
 import Link from "next/link";
 import { useTransition } from "react";
-import { ArrowDown, ArrowUp, Loader2, Pencil, Trash2 } from "lucide-react";
+import { ChevronLeft, ChevronRight, Loader2, PenLine, Trash2 } from "lucide-react";
 import { deleteItem, moveItem } from "@/app/(panel)/actions";
+import { btnIcon } from "@/lib/ui";
 import type { ContentTable } from "@/lib/types";
 
 export default function RowActions({
@@ -34,26 +35,29 @@ export default function RowActions({
     run(() => deleteItem(table, id));
   };
 
-  const btn =
-    "rounded-md p-2 text-slate-400 transition hover:bg-slate-800 hover:text-slate-100 disabled:opacity-30 disabled:hover:bg-transparent";
-
   return (
     <div className="flex items-center gap-0.5">
-      {pending && <Loader2 className="mr-1 size-4 animate-spin text-violet-400" />}
-      <button type="button" onClick={() => run(() => moveItem(table, id, "up"))} disabled={pending || isFirst} className={btn} title="Subir" aria-label="Subir">
-        <ArrowUp className="size-4" />
+      <button type="button" onClick={() => run(() => moveItem(table, id, "up"))} disabled={pending || isFirst} className={btnIcon} title="Mover antes" aria-label="Mover antes">
+        <ChevronLeft className="size-4" />
       </button>
-      <button type="button" onClick={() => run(() => moveItem(table, id, "down"))} disabled={pending || isLast} className={btn} title="Bajar" aria-label="Bajar">
-        <ArrowDown className="size-4" />
+      <button type="button" onClick={() => run(() => moveItem(table, id, "down"))} disabled={pending || isLast} className={btnIcon} title="Mover después" aria-label="Mover después">
+        <ChevronRight className="size-4" />
       </button>
-      <Link href={editHref} className={btn} title="Editar" aria-label="Editar">
-        <Pencil className="size-4" />
-      </Link>
+      <span className="mx-1 h-4 w-px bg-line" />
+      {pending ? (
+        <span className="inline-flex size-8 items-center justify-center">
+          <Loader2 className="size-4 animate-spin text-accent" />
+        </span>
+      ) : (
+        <Link href={editHref} className={btnIcon} title="Editar" aria-label="Editar">
+          <PenLine className="size-4" />
+        </Link>
+      )}
       <button
         type="button"
         onClick={handleDelete}
         disabled={pending}
-        className="rounded-md p-2 text-slate-400 transition hover:bg-red-500/10 hover:text-red-400 disabled:opacity-30"
+        className={`${btnIcon} hover:bg-rose hover:text-rose-ink`}
         title="Eliminar"
         aria-label="Eliminar"
       >

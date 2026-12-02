@@ -91,29 +91,29 @@ export default function MediaListField({
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
         {items.map((url, index) => (
-          <div key={url} className="group relative overflow-hidden rounded-lg border border-slate-700 bg-slate-950">
+          <div key={url} className="group relative overflow-hidden rounded-2xl bg-field">
             {isVideo(url) ? (
               <video src={mediaUrl(url)} className="aspect-video w-full object-cover" muted playsInline />
             ) : (
               <img src={mediaUrl(url)} alt={`${label} ${index + 1}`} className="aspect-video w-full object-cover" />
             )}
-            <span className="absolute left-2 top-2 rounded bg-black/70 px-1.5 py-0.5 text-xs text-white">
+            <span className="absolute left-2 top-2 rounded-full bg-white/90 px-2 py-0.5 text-[11px] font-medium text-ink backdrop-blur">
               {index + 1}
               {isVideo(url) && " · video"}
             </span>
-            <div className="absolute inset-x-0 bottom-0 flex justify-between bg-black/70 p-1">
+            <div className="absolute inset-x-1.5 bottom-1.5 flex justify-between rounded-full bg-ink/80 p-0.5 opacity-0 backdrop-blur transition group-hover:opacity-100 group-focus-within:opacity-100">
               <div className="flex">
-                <button type="button" onClick={() => move(index, -1)} disabled={index === 0} className="rounded p-1 text-slate-200 hover:bg-white/10 disabled:opacity-30" aria-label="Mover antes">
+                <button type="button" onClick={() => move(index, -1)} disabled={index === 0} className="rounded-full p-1.5 text-white hover:bg-white/15 disabled:opacity-30" aria-label="Mover antes">
                   <ArrowLeft className="size-4" />
                 </button>
-                <button type="button" onClick={() => move(index, 1)} disabled={index === items.length - 1} className="rounded p-1 text-slate-200 hover:bg-white/10 disabled:opacity-30" aria-label="Mover después">
+                <button type="button" onClick={() => move(index, 1)} disabled={index === items.length - 1} className="rounded-full p-1.5 text-white hover:bg-white/15 disabled:opacity-30" aria-label="Mover después">
                   <ArrowRight className="size-4" />
                 </button>
               </div>
               <button
                 type="button"
                 onClick={() => setItems((prev) => prev.filter((u) => u !== url))}
-                className="rounded p-1 text-slate-200 hover:bg-red-500/30 hover:text-red-300"
+                className="rounded-full p-1.5 text-white hover:bg-rose hover:text-rose-ink"
                 aria-label="Quitar"
               >
                 <X className="size-4" />
@@ -127,7 +127,7 @@ export default function MediaListField({
             type="button"
             onClick={() => inputRef.current?.click()}
             disabled={busy}
-            className="flex aspect-video flex-col items-center justify-center gap-1 rounded-lg border-2 border-dashed border-slate-700 text-xs text-slate-400 transition hover:border-violet-500 hover:text-slate-200"
+            className="flex aspect-video flex-col items-center justify-center gap-1.5 rounded-2xl border-2 border-dashed border-line bg-field/60 text-xs font-medium text-muted transition hover:border-accent/50 hover:bg-lavender/40 hover:text-ink"
           >
             {busy ? <Loader2 className="size-5 animate-spin" /> : <ImagePlus className="size-5" />}
             {busy ? "Subiendo..." : "Agregar"}
@@ -136,11 +136,11 @@ export default function MediaListField({
       </div>
 
       {firstIsVideo && (
-        <p className="mt-2 text-sm text-amber-400">
+        <p className="mt-2 text-sm text-sand-ink">
           La primera posición se muestra grande y debe ser una imagen: mueve el video a otra posición.
         </p>
       )}
-      {error && <p className="mt-2 text-sm text-red-400">{error}</p>}
+      {error && <p className="mt-2 text-sm text-rose-ink">{error}</p>}
     </FieldWrapper>
   );
 }

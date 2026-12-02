@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import PageHeader from "@/components/PageHeader";
 import EntityForm from "@/components/form/EntityForm";
-import { FieldRow, NumberField, TextAreaField, TextField } from "@/components/form/Fields";
+import { FieldRow, FormSection, NumberField, TextAreaField, TextField } from "@/components/form/Fields";
 import FileField from "@/components/form/FileField";
 import { SavedNotice } from "@/components/list/SectionToolbar";
 import { createClient } from "@/lib/supabase/server";
@@ -18,11 +18,11 @@ export default async function ProfilePage({ searchParams }: { searchParams: Prom
 
   return (
     <>
-      <PageHeader title="Profile" description="Tus datos generales: aparecen en Home, About y la portada." />
+      <PageHeader eyebrow="Contenido" title="Profile" description="Tus datos generales: aparecen en la portada, Home y About." />
       <SavedNotice ok={ok} />
 
       <EntityForm action={saveProfile} submitLabel="Guardar perfil">
-        <h2 className="text-lg font-semibold text-white">Datos personales</h2>
+        <FormSection title="Datos personales" description="Tu nombre y cómo te presentas." />
         <FieldRow>
           <TextField name="full_name" label="Nombre completo" required defaultValue={profile?.full_name} placeholder="Jhony Soca Diaz" />
           <TextField name="headline" label="Subtítulo" required defaultValue={profile?.headline} placeholder="Software Development Technician" hint="Debajo de 'Software Developer' en Home." />
@@ -33,8 +33,7 @@ export default async function ProfilePage({ searchParams }: { searchParams: Prom
 
         <NumberField name="years_experience" label="Años de experiencia" min={0} max={60} defaultValue={profile?.years_experience} />
 
-        <hr className="border-slate-800" />
-        <h2 className="text-lg font-semibold text-white">Foto y CV</h2>
+        <FormSection title="Foto y CV" description="Tu foto circular de About y el archivo del botón Download CV." />
 
         <FileField
           name="profile_photo"
@@ -53,8 +52,7 @@ export default async function ProfilePage({ searchParams }: { searchParams: Prom
           hint="Al subir uno nuevo, el botón 'Download CV' de tu portfolio descargará este."
         />
 
-        <hr className="border-slate-800" />
-        <h2 className="text-lg font-semibold text-white">Redes</h2>
+        <FormSection title="Redes" description="Los botones de la portada y de Home." />
         <FieldRow>
           <TextField name="github_url" label="GitHub" type="url" defaultValue={profile?.github_url} placeholder="https://github.com/..." />
           <TextField name="linkedin_url" label="LinkedIn" type="url" defaultValue={profile?.linkedin_url} placeholder="https://www.linkedin.com/in/..." />

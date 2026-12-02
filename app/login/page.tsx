@@ -1,24 +1,22 @@
 import type { Metadata } from "next";
-import { ShieldCheck } from "lucide-react";
 import LoginForm from "./LoginForm";
 
 export const metadata: Metadata = { title: "Iniciar sesión" };
 
 export default function LoginPage() {
   return (
-    <main className="flex min-h-dvh items-center justify-center px-4">
-      <div className="w-full max-w-sm rounded-2xl border border-slate-800 bg-slate-900/60 p-8 shadow-2xl">
-        <div className="flex flex-col items-center text-center">
-          <div className="flex size-12 items-center justify-center rounded-xl bg-violet-600/15 text-violet-400">
-            <ShieldCheck className="size-6" />
-          </div>
-          <h1 className="mt-4 text-2xl font-bold text-white">
-            <span className="text-violet-400">JSD</span> Admin
-          </h1>
-          <p className="mt-1 text-sm text-slate-400">Panel de control del portfolio</p>
-        </div>
+    <main className="flex min-h-dvh items-center justify-center px-4 py-10">
+      <div className="w-full max-w-[400px]">
+        <div className="rounded-4xl border border-line bg-card p-7 sm:p-9">
+          <span className="flex size-12 items-center justify-center rounded-2xl bg-ink text-sm font-bold tracking-tight text-white">
+            JS
+          </span>
+          <h1 className="mt-6 text-[28px] font-semibold leading-tight tracking-[-0.025em]">Bienvenido de nuevo</h1>
+          <p className="mt-1.5 text-[15px] text-muted">Inicia sesión para administrar tu portfolio.</p>
 
-        <LoginForm />
+          <LoginForm />
+        </div>
+        <p className="mt-5 text-center text-xs text-faint">JSD Admin · Acceso privado</p>
       </div>
     </main>
   );

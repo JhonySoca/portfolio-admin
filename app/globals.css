@@ -5,21 +5,55 @@
   --font-mono: var(--font-geist-mono);
 }
 
-/* El panel usa siempre tema oscuro */
+/* ═══════════════════════════════════════════════════════════════════
+   Paleta del panel. Cada color crea clases de Tailwind automáticamente:
+   --color-ink → bg-ink, text-ink, border-ink...
+   ═══════════════════════════════════════════════════════════════════ */
+@theme {
+  --color-canvas: #f2f2f4;   /* fondo general */
+  --color-card: #ffffff;     /* tarjetas */
+  --color-field: #f5f5f7;    /* campos de formulario */
+  --color-line: #e6e6eb;     /* bordes suaves */
+  --color-ink: #0d0d10;      /* negro principal (barra lateral, botones) */
+  --color-muted: #6c6c78;    /* textos secundarios */
+  --color-faint: #a1a1ac;    /* textos terciarios */
+  --color-accent: #6d5ce8;   /* lavanda: foco y detalles */
+
+  /* Tonos pastel de cada sección: fondo suave + color del icono */
+  --color-lavender: #ece9fc;
+  --color-lavender-ink: #6252d9;
+  --color-sky: #e3edfb;
+  --color-sky-ink: #3466c9;
+  --color-mint: #e1f3ea;
+  --color-mint-ink: #2a855b;
+  --color-peach: #fcebdf;
+  --color-peach-ink: #bb5a24;
+  --color-rose: #fae5ec;
+  --color-rose-ink: #b53b66;
+  --color-sand: #f5eedb;
+  --color-sand-ink: #8c6b17;
+
+  --radius-4xl: 2rem;
+}
+
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 body {
-  background: #020617; /* slate-950 */
-  color: #e2e8f0;      /* slate-200 */
+  background: var(--color-canvas);
+  color: var(--color-ink);
 }
 
-/* Evita el fondo blanco del autocompletado del navegador */
+/* Evita el fondo amarillo/celeste del autocompletado del navegador */
 input:-webkit-autofill,
 input:-webkit-autofill:hover,
 input:-webkit-autofill:focus {
-  -webkit-text-fill-color: #f1f5f9;
-  caret-color: #f1f5f9;
+  -webkit-text-fill-color: var(--color-ink);
+  -webkit-box-shadow: 0 0 0 1000px var(--color-field) inset;
   transition: background-color 9999s ease-in-out 0s;
+}
+
+::selection {
+  background: var(--color-lavender);
 }

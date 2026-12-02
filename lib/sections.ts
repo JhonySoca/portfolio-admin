@@ -5,18 +5,31 @@ import {
   Briefcase,
   FolderKanban,
   Layers,
-  LayoutDashboard,
+  LayoutGrid,
   Server,
   UserRound,
   type LucideIcon,
 } from "lucide-react";
 import type { ContentTable } from "./types";
 
+export type Tone = "lavender" | "sky" | "mint" | "peach" | "rose" | "sand";
+
+// Clases escritas completas para que Tailwind las detecte
+export const TONES: Record<Tone, { bg: string; ink: string }> = {
+  lavender: { bg: "bg-lavender", ink: "text-lavender-ink" },
+  sky: { bg: "bg-sky", ink: "text-sky-ink" },
+  mint: { bg: "bg-mint", ink: "text-mint-ink" },
+  peach: { bg: "bg-peach", ink: "text-peach-ink" },
+  rose: { bg: "bg-rose", ink: "text-rose-ink" },
+  sand: { bg: "bg-sand", ink: "text-sand-ink" },
+};
+
 export interface Section {
   href: string;
   label: string;
   description: string;
   icon: LucideIcon;
+  tone: Tone;
   table?: ContentTable; // tabla de Supabase que se cuenta en el dashboard
 }
 
@@ -24,7 +37,8 @@ export const dashboard: Section = {
   href: "/",
   label: "Dashboard",
   description: "Resumen de tu portfolio",
-  icon: LayoutDashboard,
+  icon: LayoutGrid,
+  tone: "lavender",
 };
 
 export const sections: Section[] = [
@@ -33,13 +47,15 @@ export const sections: Section[] = [
     label: "Projects",
     description: "Proyectos de software",
     icon: FolderKanban,
+    tone: "lavender",
     table: "projects",
   },
   {
     href: "/infrastructure",
     label: "Infrastructure",
-    description: "Trabajos de redes e infraestructura",
+    description: "Redes e infraestructura",
     icon: Server,
+    tone: "sky",
     table: "infrastructure",
   },
   {
@@ -47,6 +63,7 @@ export const sections: Section[] = [
     label: "Tech Stack",
     description: "Tecnologías que dominas",
     icon: Layers,
+    tone: "mint",
     table: "stacks",
   },
   {
@@ -54,6 +71,7 @@ export const sections: Section[] = [
     label: "Certificates",
     description: "Certificados y cursos",
     icon: Award,
+    tone: "peach",
     table: "certificates",
   },
   {
@@ -61,6 +79,7 @@ export const sections: Section[] = [
     label: "Experience",
     description: "Experiencia laboral",
     icon: Briefcase,
+    tone: "rose",
     table: "experiences",
   },
   {
@@ -68,8 +87,11 @@ export const sections: Section[] = [
     label: "Profile",
     description: "Tus datos, foto, CV y redes",
     icon: UserRound,
+    tone: "sand",
   },
 ];
+
+export const sectionByHref = (href: string) => sections.find((s) => s.href === href)!;
 
 // URL pública del portfolio (para el botón "Ver portfolio")
 export const PORTFOLIO_URL =

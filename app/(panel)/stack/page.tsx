@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import PageHeader from "@/components/PageHeader";
 import ItemList from "@/components/list/ItemList";
-import { NewButton, SavedNotice } from "@/components/list/SectionToolbar";
+import { CountLabel, NewButton, SavedNotice } from "@/components/list/SectionToolbar";
 import { createClient } from "@/lib/supabase/server";
+import { sectionByHref } from "@/lib/sections";
 import type { Stack } from "@/lib/types";
 
 export const metadata: Metadata = { title: "Tech Stack" };
+const section = sectionByHref("/stack");
 
 export default async function StackPage({ searchParams }: { searchParams: Promise<{ ok?: string }> }) {
   const { ok } = await searchParams;
@@ -16,17 +18,23 @@ export default async function StackPage({ searchParams }: { searchParams: Promis
   return (
     <>
       <PageHeader
+        eyebrow="Contenido"
         title="Tech Stack"
-        description="Tecnologías que aparecen en la pestaña Tech Stack."
+        description="Las tecnologías de la pestaña Tech Stack, en este orden."
         actions={<NewButton href="/stack/new" label="Nueva tecnología" />}
       />
       <SavedNotice ok={ok} />
-      {error && <p className="mb-4 text-sm text-red-400">Error al cargar: {error.message}</p>}
+      {error && <p className="mb-4 text-sm text-rose-ink">Error al cargar: {error.message}</p>}
+      <p className="mb-4 text-sm text-muted">
+        <CountLabel count={stacks.length} singular="tecnología" plural="tecnologías" />
+      </p>
       <ItemList
         table="stacks"
         basePath="/stack"
+        layout="tiles"
+        tone={section.tone}
+        icon={section.icon}
         emptyText="Todavía no tienes tecnologías."
-        imageFit="contain"
         items={stacks.map((s) => ({ id: s.id, title: s.name, image: s.icon }))}
       />
     </>

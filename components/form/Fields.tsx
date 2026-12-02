@@ -3,7 +3,7 @@
 import { useFormContext } from "./EntityForm";
 
 export const inputClass =
-  "w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-slate-100 placeholder-slate-500 outline-none transition focus:border-violet-500 focus:ring-2 focus:ring-violet-500/30";
+  "w-full rounded-xl border border-transparent bg-field px-3.5 py-2.5 text-[15px] text-ink placeholder:text-faint outline-none transition focus:border-accent/40 focus:bg-card focus:ring-4 focus:ring-accent/10";
 
 /** Etiqueta + ayuda + mensaje de error alrededor de cualquier campo */
 export function FieldWrapper({
@@ -23,14 +23,14 @@ export function FieldWrapper({
   const error = fieldErrors[name];
   return (
     <div>
-      <label htmlFor={name} className="mb-1.5 block text-sm font-medium text-slate-200">
-        {label} {required && <span className="text-violet-400">*</span>}
+      <label htmlFor={name} className="mb-2 block text-sm font-medium text-ink">
+        {label} {required && <span className="text-accent">*</span>}
       </label>
       {children}
       {error ? (
-        <p className="mt-1.5 text-sm text-red-400">{error}</p>
+        <p className="mt-2 text-sm text-rose-ink">{error}</p>
       ) : (
-        hint && <p className="mt-1.5 text-xs text-slate-500">{hint}</p>
+        hint && <p className="mt-2 text-[13px] text-faint">{hint}</p>
       )}
     </div>
   );
@@ -109,4 +109,14 @@ export function NumberField({
 /** Agrupa campos en 2 columnas en pantallas grandes */
 export function FieldRow({ children }: { children: React.ReactNode }) {
   return <div className="grid gap-6 sm:grid-cols-2">{children}</div>;
+}
+
+/** Título que separa grupos de campos dentro de un formulario */
+export function FormSection({ title, description }: { title: string; description?: string }) {
+  return (
+    <div className="border-t border-line pt-7 first:border-t-0 first:pt-0">
+      <h2 className="text-[17px] font-semibold tracking-tight">{title}</h2>
+      {description && <p className="mt-1 text-sm text-muted">{description}</p>}
+    </div>
+  );
 }

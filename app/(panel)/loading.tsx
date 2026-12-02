@@ -3,17 +3,18 @@
 export default function Loading() {
   return (
     <div className="animate-pulse" aria-busy="true" aria-label="Cargando">
-      <div className="mb-8 space-y-2">
-        <div className="h-8 w-48 rounded-lg bg-slate-800" />
-        <div className="h-4 w-80 max-w-full rounded bg-slate-800/70" />
+      <div className="mb-7 space-y-2.5">
+        <div className="h-4 w-20 rounded-full bg-line" />
+        <div className="h-9 w-56 rounded-xl bg-line" />
+        <div className="h-4 w-96 max-w-full rounded-full bg-line/70" />
       </div>
-      <div className="space-y-3 rounded-xl border border-slate-800 bg-slate-900/50 p-4">
-        {Array.from({ length: 5 }).map((_, i) => (
-          <div key={i} className="flex items-center gap-4">
-            <div className="h-12 w-16 rounded-md bg-slate-800" />
-            <div className="flex-1 space-y-2">
-              <div className="h-4 w-1/3 rounded bg-slate-800" />
-              <div className="h-3 w-1/2 rounded bg-slate-800/70" />
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        {Array.from({ length: 6 }).map((_, i) => (
+          <div key={i} className="rounded-4xl border border-line bg-card p-2.5">
+            <div className="aspect-[16/10] rounded-[22px] bg-field" />
+            <div className="space-y-2 px-2 py-4">
+              <div className="h-4 w-2/3 rounded-full bg-line" />
+              <div className="h-3 w-1/3 rounded-full bg-line/70" />
             </div>
           </div>
         ))}

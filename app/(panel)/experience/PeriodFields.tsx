@@ -30,13 +30,13 @@ export default function PeriodFields({
           disabled={isCurrent}
           className={`${inputClass} disabled:opacity-50`}
         />
-        <label className="mt-2 flex items-center gap-2 text-sm text-slate-300">
+        <label className="mt-3 flex w-fit cursor-pointer items-center gap-2 text-sm text-muted">
           <input
             type="checkbox"
             name="is_current"
             checked={isCurrent}
             onChange={(e) => setIsCurrent(e.target.checked)}
-            className="size-4 accent-violet-600"
+            className="size-4 accent-ink"
           />
           Trabajo actual (se mostrará &quot;Present&quot;)
         </label>

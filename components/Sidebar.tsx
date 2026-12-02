@@ -1,113 +1,148 @@
 "use client";
+// Barra lateral negra flotante.
+// · Escritorio: solo iconos; al pasar el puntero (o navegar con Tab) se expande
+//   y muestra los nombres. Se superpone al contenido, no lo empuja.
+// · Móvil: barra superior + menú que se desliza desde la izquierda.
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { ExternalLink, LogOut, Menu, X } from "lucide-react";
+import { ArrowUpRight, LogOut, Menu, X } from "lucide-react";
 import { dashboard, sections, PORTFOLIO_URL, type Section } from "@/lib/sections";
 import { logout } from "@/app/login/actions";
+
+const ALL: Section[] = [dashboard, ...sections];
+
+function Brand({ expanded = false }: { expanded?: boolean }) {
+  return (
+    <div className="flex h-11 items-center gap-3 px-[7px]">
+      <span className="flex size-[34px] shrink-0 items-center justify-center rounded-xl bg-white text-[13px] font-bold tracking-tight text-ink">
+        JS
+      </span>
+      <span
+        className={`whitespace-nowrap text-sm font-semibold text-white transition-opacity duration-200 ${
+          expanded ? "opacity-100" : "opacity-0 group-hover/rail:opacity-100 group-focus-within/rail:opacity-100"
+        }`}
+      >
+        JSD Admin
+      </span>
+    </div>
+  );
+}
 
 export default function Sidebar({ email }: { email: string }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
-  // Una sección está activa si la URL actual empieza con su href
-  const isActive = (href: string) =>
-    href === "/" ? pathname === "/" : pathname.startsWith(href);
+  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
+  const initial = email.charAt(0).toUpperCase() || "A";
 
-  const NavLink = ({ section }: { section: Section }) => {
-    const Icon = section.icon;
-    const active = isActive(section.href);
+  // Contenido de la barra; "expanded" = mostrar etiquetas siempre (menú móvil)
+  const nav = (expanded: boolean) => {
+    const label = `whitespace-nowrap text-sm transition-opacity duration-200 ${
+      expanded ? "opacity-100" : "opacity-0 group-hover/rail:opacity-100 group-focus-within/rail:opacity-100"
+    }`;
+    const item = "flex h-11 items-center gap-3.5 rounded-2xl px-3.5 outline-none transition-colors focus-visible:ring-2 focus-visible:ring-white/40";
+
     return (
-      <Link
-        href={section.href}
-        onClick={() => setOpen(false)}
-        className={`flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition ${
-          active
-            ? "bg-violet-600/15 text-violet-300"
-            : "text-slate-400 hover:bg-slate-800/60 hover:text-slate-100"
-        }`}
-      >
-        <Icon className="size-4.5 shrink-0" />
-        {section.label}
-      </Link>
+      <>
+        <Brand expanded={expanded} />
+
+        <nav className="mt-6 flex flex-1 flex-col gap-1.5" aria-label="Secciones del panel">
+          {ALL.map((section, i) => {
+            const Icon = section.icon;
+            const active = isActive(section.href);
+            return (
+              <div key={section.href}>
+                {i === 1 && <div className="mx-3 my-2.5 h-px bg-white/10" />}
+                <Link
+                  href={section.href}
+                  onClick={() => setOpen(false)}
+                  aria-current={active ? "page" : undefined}
+                  className={`${item} ${
+                    active ? "bg-white text-ink" : "text-white/55 hover:bg-white/[0.08] hover:text-white"
+                  }`}
+                >
+                  <Icon className="size-[18px] shrink-0" strokeWidth={active ? 2.25 : 1.75} />
+                  <span className={`${label} ${active ? "font-medium" : ""}`}>{section.label}</span>
+                </Link>
+              </div>
+            );
+          })}
+        </nav>
+
+        <div className="flex flex-col gap-1.5">
+          <a
+            href={PORTFOLIO_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`${item} text-white/55 hover:bg-white/[0.08] hover:text-white`}
+          >
+            <ArrowUpRight className="size-[18px] shrink-0" strokeWidth={1.75} />
+            <span className={label}>Ver portfolio</span>
+          </a>
+          <form action={logout}>
+            <button type="submit" className={`${item} w-full text-white/55 hover:bg-white/[0.08] hover:text-white`}>
+              <LogOut className="size-[18px] shrink-0" strokeWidth={1.75} />
+              <span className={label}>Cerrar sesión</span>
+            </button>
+          </form>
+
+          <div className="mt-2 flex h-12 items-center gap-3 px-[7px]" title={email}>
+            <span className="flex size-[34px] shrink-0 items-center justify-center rounded-full bg-lavender text-sm font-semibold text-lavender-ink">
+              {initial}
+            </span>
+            <span className={`${label} truncate text-xs text-white/50`}>{email}</span>
+          </div>
+        </div>
+      </>
     );
   };
 
   return (
     <>
-      {/* Barra superior en móvil */}
-      <header className="sticky top-0 z-30 flex items-center justify-between border-b border-slate-800 bg-slate-950/90 px-4 py-3 backdrop-blur lg:hidden">
-        <span className="font-bold text-white">
-          <span className="text-violet-400">JSD</span> Admin
-        </span>
+      {/* ───── Escritorio: barra flotante que se expande ───── */}
+      <aside
+        className="group/rail fixed bottom-4 left-4 top-4 z-50 hidden w-[68px] flex-col overflow-hidden rounded-[28px] bg-ink px-2.5 py-3 shadow-[0_10px_40px_-12px_rgba(0,0,0,0.45)] transition-[width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:w-60 focus-within:w-60 lg:flex"
+      >
+        {nav(false)}
+      </aside>
+
+      {/* ───── Móvil: barra superior ───── */}
+      <header className="sticky top-0 z-30 flex items-center justify-between border-b border-line bg-canvas/90 px-4 py-3 backdrop-blur lg:hidden">
+        <div className="flex items-center gap-2.5">
+          <span className="flex size-8 items-center justify-center rounded-lg bg-ink text-xs font-bold text-white">JS</span>
+          <span className="text-sm font-semibold">JSD Admin</span>
+        </div>
         <button
           onClick={() => setOpen(true)}
           aria-label="Abrir menú"
-          className="rounded-lg p-2 text-slate-300 hover:bg-slate-800"
+          className="flex size-10 items-center justify-center rounded-full bg-ink text-white"
         >
-          <Menu className="size-5" />
+          <Menu className="size-[18px]" />
         </button>
       </header>
 
-      {/* Fondo oscuro detrás del menú en móvil */}
-      {open && (
-        <div
-          className="fixed inset-0 z-40 bg-black/60 lg:hidden"
-          onClick={() => setOpen(false)}
-        />
-      )}
-
-      <aside
-        className={`fixed inset-y-0 left-0 z-50 flex w-64 flex-col border-r border-slate-800 bg-slate-950 transition-transform lg:translate-x-0 ${
-          open ? "translate-x-0" : "-translate-x-full"
+      {/* ───── Móvil: menú deslizable ───── */}
+      <div
+        className={`fixed inset-0 z-40 bg-ink/30 backdrop-blur-[2px] transition-opacity lg:hidden ${
+          open ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
+        onClick={() => setOpen(false)}
+      />
+      <aside
+        className={`fixed bottom-3 left-3 top-3 z-50 flex w-64 flex-col rounded-[28px] bg-ink px-2.5 py-3 transition-transform duration-300 lg:hidden ${
+          open ? "translate-x-0" : "-translate-x-[110%]"
+        }`}
+        aria-hidden={!open}
       >
-        <div className="flex items-center justify-between px-5 py-5">
-          <Link href="/" className="text-lg font-bold text-white" onClick={() => setOpen(false)}>
-            <span className="text-violet-400">JSD</span> Admin
-          </Link>
-          <button
-            onClick={() => setOpen(false)}
-            aria-label="Cerrar menú"
-            className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-800 lg:hidden"
-          >
-            <X className="size-5" />
-          </button>
-        </div>
-
-        <nav className="flex-1 space-y-1 overflow-y-auto px-3">
-          <NavLink section={dashboard} />
-          <p className="px-3 pb-1 pt-5 text-xs font-semibold uppercase tracking-wider text-slate-500">
-            Contenido
-          </p>
-          {sections.map((section) => (
-            <NavLink key={section.href} section={section} />
-          ))}
-        </nav>
-
-        <div className="space-y-1 border-t border-slate-800 p-3">
-          <a
-            href={PORTFOLIO_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-400 transition hover:bg-slate-800/60 hover:text-slate-100"
-          >
-            <ExternalLink className="size-4.5" />
-            Ver portfolio
-          </a>
-          <form action={logout}>
-            <button
-              type="submit"
-              className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-400 transition hover:bg-red-500/10 hover:text-red-300"
-            >
-              <LogOut className="size-4.5" />
-              Cerrar sesión
-            </button>
-          </form>
-          <p className="truncate px-3 pt-2 text-xs text-slate-500" title={email}>
-            {email}
-          </p>
-        </div>
+        <button
+          onClick={() => setOpen(false)}
+          aria-label="Cerrar menú"
+          className="absolute right-3 top-3.5 flex size-9 items-center justify-center rounded-full text-white/60 hover:bg-white/10 hover:text-white"
+        >
+          <X className="size-[18px]" />
+        </button>
+        {nav(true)}
       </aside>
     </>
   );

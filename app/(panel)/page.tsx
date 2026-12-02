@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, PenLine, Plus } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
+import Reveal from "@/components/motion/Reveal";
 import { sections, sectionByHref, PORTFOLIO_URL, TONES } from "@/lib/sections";
 import { mediaUrl } from "@/lib/media";
 import { formatDate, formatToday } from "@/lib/format";
@@ -42,7 +43,7 @@ export default async function DashboardPage() {
   return (
     <div className="grid gap-4 lg:grid-cols-12">
       {/* ── Bienvenida ── */}
-      <section className="relative overflow-hidden rounded-4xl bg-lavender p-7 sm:p-9 lg:col-span-8">
+      <Reveal as="section" index={0} className="relative overflow-hidden rounded-4xl bg-lavender p-7 sm:p-9 lg:col-span-8">
         <div className="relative z-10 max-w-md">
           <p className="text-sm capitalize text-lavender-ink/80">{formatToday()}</p>
           <h1 className="mt-3 text-[34px] font-semibold leading-[1.05] tracking-[-0.03em] sm:text-[42px]">
@@ -85,10 +86,10 @@ export default async function DashboardPage() {
               ))}
           </div>
         )}
-      </section>
+      </Reveal>
 
       {/* ── Perfil ── */}
-      <section className={`${card} flex flex-col p-6 lg:col-span-4`}>
+      <Reveal as="section" index={1} className={`${card} flex flex-col p-6 lg:col-span-4`}>
         <div className="flex items-start justify-between">
           {profile?.profile_photo ? (
             <img src={mediaUrl(profile.profile_photo)} alt="" className="size-16 rounded-full object-cover" />
@@ -120,10 +121,10 @@ export default async function DashboardPage() {
             )}
           </div>
         </div>
-      </section>
+      </Reveal>
 
       {/* ── Contenido publicado ── */}
-      <section className={`${card} p-6 sm:p-7 lg:col-span-8`}>
+      <Reveal as="section" index={2} className={`${card} p-6 sm:p-7 lg:col-span-8`}>
         <div className="flex items-baseline justify-between">
           <h2 className="text-[17px] font-semibold tracking-tight">Contenido publicado</h2>
           <p className="text-sm text-faint">en tu portfolio</p>
@@ -146,10 +147,10 @@ export default async function DashboardPage() {
             );
           })}
         </div>
-      </section>
+      </Reveal>
 
       {/* ── Trabajo actual ── */}
-      <section className="flex flex-col rounded-4xl bg-ink p-6 text-white sm:p-7 lg:col-span-4">
+      <Reveal as="section" index={3} className="flex flex-col rounded-4xl bg-ink p-6 text-white sm:p-7 lg:col-span-4">
         <p className="text-sm text-white/50">{currentJob && !currentJob.end_date ? "Trabajo actual" : "Última experiencia"}</p>
         {currentJob ? (
           <>
@@ -165,10 +166,10 @@ export default async function DashboardPage() {
         <Link href="/experience" className="mt-auto flex items-center gap-1.5 pt-6 text-sm font-medium text-white/80 hover:text-white">
           Ver experiencia <ArrowRight className="size-4" />
         </Link>
-      </section>
+      </Reveal>
 
       {/* ── Últimos proyectos ── */}
-      <section className={`${card} p-6 sm:p-7 lg:col-span-12`}>
+      <Reveal as="section" index={4} className={`${card} p-6 sm:p-7 lg:col-span-12`}>
         <div className="flex items-baseline justify-between">
           <h2 className="text-[17px] font-semibold tracking-tight">Agregados recientemente</h2>
           <Link href="/projects" className="flex items-center gap-1 text-sm font-medium text-muted hover:text-ink">
@@ -195,7 +196,7 @@ export default async function DashboardPage() {
             ))}
           </div>
         )}
-      </section>
+      </Reveal>
     </div>
   );
 }

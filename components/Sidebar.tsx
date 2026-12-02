@@ -7,6 +7,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { ArrowUpRight, LogOut, Menu, X } from "lucide-react";
+import { motion } from "motion/react";
 import { dashboard, sections, PORTFOLIO_URL, type Section } from "@/lib/sections";
 import { logout } from "@/app/login/actions";
 
@@ -58,12 +59,20 @@ export default function Sidebar({ email }: { email: string }) {
                   href={section.href}
                   onClick={() => setOpen(false)}
                   aria-current={active ? "page" : undefined}
-                  className={`${item} ${
-                    active ? "bg-white text-ink" : "text-white/55 hover:bg-white/[0.08] hover:text-white"
+                  className={`${item} relative ${
+                    active ? "text-ink" : "text-white/55 hover:bg-white/[0.08] hover:text-white"
                   }`}
                 >
-                  <Icon className="size-[18px] shrink-0" strokeWidth={active ? 2.25 : 1.75} />
-                  <span className={`${label} ${active ? "font-medium" : ""}`}>{section.label}</span>
+                  {/* Píldora blanca: con layoutId, Motion la desliza hasta la nueva sección */}
+                  {active && (
+                    <motion.span
+                      layoutId={expanded ? "pill-mobile" : "pill-desktop"}
+                      className="absolute inset-0 rounded-2xl bg-white"
+                      transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                    />
+                  )}
+                  <Icon className="relative size-[18px] shrink-0" strokeWidth={active ? 2.25 : 1.75} />
+                  <span className={`${label} relative ${active ? "font-medium" : ""}`}>{section.label}</span>
                 </Link>
               </div>
             );

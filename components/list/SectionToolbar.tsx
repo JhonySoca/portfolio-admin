@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { Check, Plus } from "lucide-react";
 import { btnPrimary } from "@/lib/ui";
+import Reveal from "@/components/motion/Reveal";
 
 export function NewButton({ href, label = "Nuevo" }: { href: string; label?: string }) {
   return (
@@ -21,12 +22,12 @@ export function SavedNotice({ ok }: { ok?: string }) {
   const message = ok ? MESSAGES[ok] : undefined;
   if (!message) return null;
   return (
-    <p className="mb-6 flex items-center gap-3 rounded-2xl bg-mint px-4 py-3 text-sm text-mint-ink">
+    <Reveal className="mb-6 flex items-center gap-3 rounded-2xl bg-mint px-4 py-3 text-sm text-mint-ink">
       <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-mint-ink text-white">
         <Check className="size-3" strokeWidth={3} />
       </span>
       {message}
-    </p>
+    </Reveal>
   );
 }
 

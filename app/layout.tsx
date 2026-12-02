@@ -29,7 +29,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es">
-      <body className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased`}>
+      {/* suppressHydrationWarning: algunas extensiones del navegador (ej. ColorZilla)
+          añaden atributos al <body> antes de que cargue React. Esto evita ese aviso
+          falso; solo afecta al <body>, no oculta errores reales de tus componentes. */}
+      <body
+        className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased`}
+        suppressHydrationWarning
+      >
         {children}
       </body>
     </html>

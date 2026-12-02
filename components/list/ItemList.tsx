@@ -6,6 +6,7 @@
 import Link from "next/link";
 import { ImageOff, Plus } from "lucide-react";
 import RowActions from "./RowActions";
+import Reveal from "@/components/motion/Reveal";
 import { mediaUrl } from "@/lib/media";
 import { TONES, type Tone } from "@/lib/sections";
 import { btnPrimary } from "@/lib/ui";
@@ -72,7 +73,7 @@ export default function ItemList({
     return (
       <ul className="space-y-3">
         {items.map((item, index) => (
-          <li key={item.id} className="flex items-center gap-4 rounded-3xl border border-line bg-card p-4 pr-3 transition hover:border-ink/15">
+          <Reveal as="li" index={index} key={item.id} className="flex items-center gap-4 rounded-3xl border border-line bg-card p-4 pr-3 transition-colors hover:border-ink/15">
             <span className={`hidden size-12 shrink-0 items-center justify-center rounded-2xl text-sm font-semibold sm:flex ${t.bg} ${t.ink}`}>
               {String(index + 1).padStart(2, "0")}
             </span>
@@ -81,7 +82,7 @@ export default function ItemList({
               {item.subtitle && <p className="mt-0.5 truncate text-sm text-muted">{item.subtitle}</p>}
             </Link>
             {actions(item, index)}
-          </li>
+          </Reveal>
         ))}
       </ul>
     );
@@ -92,7 +93,7 @@ export default function ItemList({
     return (
       <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6">
         {items.map((item, index) => (
-          <li key={item.id} className="group rounded-3xl border border-line bg-card p-2.5 transition hover:border-ink/15">
+          <Reveal as="li" index={index} key={item.id} className="group rounded-3xl border border-line bg-card p-2.5 transition-colors hover:border-ink/15">
             <Link href={`${basePath}/${item.id}`} className={`flex aspect-square items-center justify-center rounded-2xl ${t.bg}`}>
               {item.image ? (
                 <img src={mediaUrl(item.image)} alt="" className="size-14 object-contain transition group-hover:scale-105" />
@@ -102,7 +103,7 @@ export default function ItemList({
             </Link>
             <p className="mt-2.5 truncate px-1 text-sm font-medium">{item.title}</p>
             <div className="mt-1 flex justify-center">{actions(item, index)}</div>
-          </li>
+          </Reveal>
         ))}
       </ul>
     );
@@ -112,7 +113,7 @@ export default function ItemList({
   return (
     <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
       {items.map((item, index) => (
-        <li key={item.id} className="group flex flex-col rounded-4xl border border-line bg-card p-2.5 transition hover:border-ink/15 hover:shadow-[0_12px_32px_-16px_rgba(13,13,16,0.18)]">
+        <Reveal as="li" index={index} key={item.id} className="group flex flex-col rounded-4xl border border-line bg-card p-2.5 transition-[border-color,box-shadow] hover:border-ink/15 hover:shadow-[0_12px_32px_-16px_rgba(13,13,16,0.18)]">
           <Link href={`${basePath}/${item.id}`} className={`relative block aspect-[16/10] overflow-hidden rounded-[22px] ${t.bg}`}>
             {item.image ? (
               <img
@@ -154,7 +155,7 @@ export default function ItemList({
               {actions(item, index)}
             </div>
           </div>
-        </li>
+        </Reveal>
       ))}
     </ul>
   );

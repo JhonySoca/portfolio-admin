@@ -8,10 +8,12 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { ArrowUpRight, LogOut, Menu, X } from "lucide-react";
 import { motion } from "motion/react";
-import { dashboard, sections, PORTFOLIO_URL, type Section } from "@/lib/sections";
+import { dashboard, sections, tools, PORTFOLIO_URL, type Section } from "@/lib/sections";
 import { logout } from "@/app/login/actions";
 
-const ALL: Section[] = [dashboard, ...sections];
+const ALL: Section[] = [dashboard, ...sections, ...tools];
+// Posiciones con línea separadora: después del Dashboard y antes de las herramientas
+const DIVIDERS = new Set([1, 1 + sections.length]);
 
 function Brand({ expanded = false }: { expanded?: boolean }) {
   return (
@@ -54,7 +56,7 @@ export default function Sidebar({ email }: { email: string }) {
             const active = isActive(section.href);
             return (
               <div key={section.href}>
-                {i === 1 && <div className="mx-3 my-2.5 h-px bg-white/10" />}
+                {DIVIDERS.has(i) && <div className="mx-3 my-2.5 h-px bg-white/10" />}
                 <Link
                   href={section.href}
                   onClick={() => setOpen(false)}

@@ -6,6 +6,7 @@ import {
   FolderKanban,
   Layers,
   LayoutGrid,
+  NotebookPen,
   Server,
   UserRound,
   type LucideIcon,
@@ -87,6 +88,17 @@ export const sections: Section[] = [
     label: "Profile",
     description: "Tus datos, foto, CV y redes",
     icon: UserRound,
+    tone: "sand",
+  },
+];
+
+// Herramientas privadas del panel (no son contenido del portfolio)
+export const tools: Section[] = [
+  {
+    href: "/notes",
+    label: "Notas y tareas",
+    description: "Tu espacio privado para organizarte",
+    icon: NotebookPen,
     tone: "sand",
   },
 ];

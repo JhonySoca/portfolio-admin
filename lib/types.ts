@@ -82,3 +82,26 @@ export type ContentTable =
   | "stacks"
   | "certificates"
   | "experiences";
+
+// ── Herramientas privadas del panel (no se muestran en el portfolio) ──
+
+export interface Task {
+  id: number;
+  title: string;
+  done: boolean;
+  due_date: string | null; // "2026-12-31"
+  created_at: string;
+  completed_at: string | null;
+}
+
+export type NoteTone = "lavender" | "sky" | "mint" | "peach" | "rose" | "sand";
+
+export interface Note {
+  id: number;
+  title: string;
+  content: string;
+  tone: NoteTone;
+  pinned: boolean;
+  created_at: string;
+  updated_at: string;
+}

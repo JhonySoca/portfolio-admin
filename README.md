@@ -12,6 +12,7 @@ Los cambios se publican al instante: al guardar, el panel avisa al portfolio par
 - **Ordenar elementos** para decidir en qué orden aparecen en el portfolio.
 - **Actualización instantánea** del portfolio mediante revalidación bajo demanda (ISR) protegida con una clave secreta.
 - **Dashboard** con resumen del contenido publicado.
+- **Notas y tareas** privadas: lista de tareas con fechas límite y notas de colores que se pueden fijar (actualizaciones optimistas con `useOptimistic`).
 - **Interfaz responsive** con animaciones (respetan la preferencia de "reducir movimiento" del sistema).
 
 ## Tecnologías

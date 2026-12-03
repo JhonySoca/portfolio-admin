@@ -1,36 +1,82 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfolio Admin
 
-## Getting Started
+Panel de administración privado para gestionar el contenido de mi [portfolio](https://portfolio-5uca.vercel.app) sin tocar código: proyectos, casos de infraestructura, tecnologías, certificados, experiencia y perfil.
 
-First, run the development server:
+Los cambios se publican al instante: al guardar, el panel avisa al portfolio para que regenere sus páginas.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Funcionalidades
+
+- **Inicio de sesión** con Supabase Auth; solo los usuarios registrados como administradores pueden entrar.
+- **CRUD completo** de las 6 secciones del portfolio, con validación de formularios.
+- **Subida de archivos** (imágenes, videos y PDF) directamente a Supabase Storage, y limpieza automática de los archivos que se reemplazan o eliminan.
+- **Ordenar elementos** para decidir en qué orden aparecen en el portfolio.
+- **Actualización instantánea** del portfolio mediante revalidación bajo demanda (ISR) protegida con una clave secreta.
+- **Dashboard** con resumen del contenido publicado.
+- **Interfaz responsive** con animaciones (respetan la preferencia de "reducir movimiento" del sistema).
+
+## Tecnologías
+
+- [Next.js 15](https://nextjs.org) (App Router, Server Components, Server Actions, Middleware)
+- TypeScript
+- [Tailwind CSS 4](https://tailwindcss.com)
+- [Supabase](https://supabase.com): PostgreSQL, Auth y Storage
+- [Motion](https://motion.dev) para animaciones
+- [Lucide](https://lucide.dev) para iconos
+- Desplegado en [Vercel](https://vercel.com)
+
+## Seguridad
+
+- **Row Level Security** en todas las tablas: lectura pública, escritura solo para administradores (`public.is_admin()`).
+- El registro público está desactivado; las cuentas se crean manualmente.
+- Cada Server Action vuelve a comprobar en el servidor que el usuario es administrador.
+- El middleware protege todas las rutas excepto `/login`.
+- El panel solo usa la clave pública de Supabase; nunca la clave de servicio.
+
+## Arquitectura
+
+```
+Panel (este repo) ──► Supabase (base de datos + archivos) ◄── Portfolio público
+        │                                                           ▲
+        └──────────── POST /api/revalidate (clave secreta) ─────────┘
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Ejecutar en local
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Instala las dependencias:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+   ```bash
+   npm install
+   ```
 
-## Learn More
+2. Crea un archivo `.env.local` con estas variables:
 
-To learn more about Next.js, take a look at the following resources:
+   ```bash
+   NEXT_PUBLIC_SUPABASE_URL=...
+   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=...
+   NEXT_PUBLIC_PORTFOLIO_URL=...
+   REVALIDATE_SECRET=...
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+3. Inicia el servidor de desarrollo:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+   ```bash
+   npm run dev
+   ```
 
-## Deploy on Vercel
+   El panel se abre en [http://localhost:3001](http://localhost:3001).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Estructura
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+app/
+  login/          Inicio de sesión
+  (panel)/        Páginas protegidas: dashboard y una carpeta por sección
+  api/keep-alive  Tarea diaria que mantiene activo Supabase
+components/       Barra lateral, formularios, listas y animaciones
+lib/              Clientes de Supabase, validación, subidas y utilidades
+supabase/         Scripts SQL de configuración
+```
+
+---
+
+Hecho por [Jhony Soca Diaz](https://www.linkedin.com/in/jhony-soca-diaz/) · [GitHub](https://github.com/JhonySoca)

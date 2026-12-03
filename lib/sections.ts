@@ -4,6 +4,7 @@ import {
   Award,
   Briefcase,
   FolderKanban,
+  HardDrive,
   Layers,
   LayoutGrid,
   NotebookPen,
@@ -100,6 +101,13 @@ export const tools: Section[] = [
     description: "Tu espacio privado para organizarte",
     icon: NotebookPen,
     tone: "sand",
+  },
+  {
+    href: "/files",
+    label: "Archivos",
+    description: "Lo que subiste a Supabase Storage",
+    icon: HardDrive,
+    tone: "sky",
   },
 ];
 

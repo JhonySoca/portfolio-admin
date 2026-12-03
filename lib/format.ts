@@ -25,3 +25,16 @@ export function formatDay(date: string): string {
     .format(new Date(`${date}T00:00:00Z`))
     .replace(".", "");
 }
+
+/** 2048 → "2 KB" · 5_300_000 → "5,1 MB" */
+export function formatBytes(bytes: number): string {
+  if (bytes < 1024) return `${bytes} B`;
+  const units = ["KB", "MB", "GB"];
+  let value = bytes / 1024;
+  let unit = 0;
+  while (value >= 1024 && unit < units.length - 1) {
+    value /= 1024;
+    unit++;
+  }
+  return `${value.toLocaleString("es-PE", { maximumFractionDigits: value < 10 ? 1 : 0 })} ${units[unit]}`;
+}

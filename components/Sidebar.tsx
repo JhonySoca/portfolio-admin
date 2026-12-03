@@ -5,11 +5,12 @@
 // · Móvil: barra superior + menú que se desliza desde la izquierda.
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useCallback, useState, useTransition } from "react";
 import { ArrowUpRight, LogOut, Menu, X } from "lucide-react";
 import { motion } from "motion/react";
 import { dashboard, sections, tools, PORTFOLIO_URL, type Section } from "@/lib/sections";
 import { logout } from "@/app/login/actions";
+import ConfirmDialog from "@/components/ConfirmDialog";
 
 const ALL: Section[] = [dashboard, ...sections, ...tools];
 // Posiciones con línea separadora: después del Dashboard y antes de las herramientas
@@ -35,6 +36,9 @@ function Brand({ expanded = false }: { expanded?: boolean }) {
 export default function Sidebar({ email }: { email: string }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [confirmLogout, setConfirmLogout] = useState(false);
+  const [loggingOut, startLogout] = useTransition();
+  const closeLogout = useCallback(() => setConfirmLogout(false), []);
 
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
   const initial = email.charAt(0).toUpperCase() || "A";
@@ -91,12 +95,17 @@ export default function Sidebar({ email }: { email: string }) {
             <ArrowUpRight className="size-[18px] shrink-0" strokeWidth={1.75} />
             <span className={label}>Ver portfolio</span>
           </a>
-          <form action={logout}>
-            <button type="submit" className={`${item} w-full text-white/55 hover:bg-white/[0.08] hover:text-white`}>
-              <LogOut className="size-[18px] shrink-0" strokeWidth={1.75} />
-              <span className={label}>Cerrar sesión</span>
-            </button>
-          </form>
+          <button
+            type="button"
+            onClick={() => {
+              setOpen(false);
+              setConfirmLogout(true);
+            }}
+            className={`${item} w-full text-white/55 hover:bg-white/[0.08] hover:text-white`}
+          >
+            <LogOut className="size-[18px] shrink-0" strokeWidth={1.75} />
+            <span className={label}>Cerrar sesión</span>
+          </button>
 
           <div className="mt-2 flex h-12 items-center gap-3 px-[7px]" title={email}>
             <span className="flex size-[34px] shrink-0 items-center justify-center rounded-full bg-lavender text-sm font-semibold text-lavender-ink">
@@ -155,6 +164,19 @@ export default function Sidebar({ email }: { email: string }) {
         </button>
         {nav(true)}
       </aside>
+
+      <ConfirmDialog
+        open={confirmLogout}
+        variant="confirm"
+        icon={LogOut}
+        title="¿Cerrar sesión?"
+        description="Tendrás que volver a ingresar tu correo y contraseña para entrar al panel."
+        confirmLabel="Cerrar sesión"
+        pending={loggingOut}
+        pendingLabel="Cerrando sesión..."
+        onConfirm={() => startLogout(() => logout())}
+        onClose={closeLogout}
+      />
     </>
   );
 }

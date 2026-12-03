@@ -1,7 +1,8 @@
 "use client";
 // Ventana para crear o editar una nota: título, texto, color y fijar.
-import { useCallback, useId, useState, useTransition } from "react";
-import { Loader2, Pin, Trash2 } from "lucide-react";
+// Pide confirmación al guardar, al eliminar y al cerrar con cambios sin guardar.
+import { useCallback, useId, useRef, useState, useTransition } from "react";
+import { Loader2, LogOut, Pin, Trash2 } from "lucide-react";
 import Modal from "@/components/Modal";
 import ConfirmDialog from "@/components/ConfirmDialog";
 import { TONES } from "@/lib/sections";
@@ -18,6 +19,8 @@ const TONE_NAMES: Record<NoteTone, string> = {
   rose: "Rosa",
 };
 
+type Confirm = "save" | "delete" | "discard" | null;
+
 /** note: undefined = cerrado · null = nota nueva · Note = editar */
 export default function NoteEditor({ note, onClose }: { note: Note | null | undefined; onClose: () => void }) {
   // Guardamos la última nota mostrada para que el contenido no desaparezca
@@ -26,10 +29,19 @@ export default function NoteEditor({ note, onClose }: { note: Note | null | unde
   if (note !== undefined && note !== shown) setShown(note);
 
   const [locked, setLocked] = useState(false);
+  // El formulario decide qué pasa al intentar cerrar (Esc, clic fuera):
+  // si hay cambios sin guardar, pregunta antes.
+  const requestClose = useRef<() => void>(onClose);
 
   return (
-    <Modal open={note !== undefined} onClose={onClose} locked={locked} className="max-w-lg">
-      <EditorForm key={shown?.id ?? "new"} note={shown} onClose={onClose} onLock={setLocked} />
+    <Modal open={note !== undefined} onClose={() => requestClose.current()} locked={locked} className="max-w-lg">
+      <EditorForm
+        key={shown?.id ?? "new"}
+        note={shown}
+        onClose={onClose}
+        onLock={setLocked}
+        registerClose={(fn) => (requestClose.current = fn)}
+      />
     </Modal>
   );
 }
@@ -38,10 +50,12 @@ function EditorForm({
   note,
   onClose,
   onLock,
+  registerClose,
 }: {
   note: Note | null;
   onClose: () => void;
   onLock: (locked: boolean) => void;
+  registerClose: (fn: () => void) => void;
 }) {
   const id = useId();
   const [title, setTitle] = useState(note?.title ?? "");
@@ -49,43 +63,59 @@ function EditorForm({
   const [tone, setTone] = useState<NoteTone>(note?.tone ?? "sand");
   const [pinned, setPinned] = useState(note?.pinned ?? false);
   const [error, setError] = useState<string | null>(null);
-  const [confirmDelete, setConfirmDelete] = useState(false);
+  const [confirm, setConfirmState] = useState<Confirm>(null);
   const [pending, startTransition] = useTransition();
 
-  // Mientras se guarda o se confirma el borrado, la ventana no se cierra con Esc
-  const lock = (value: boolean) => onLock(value);
+  const hasChanges =
+    title !== (note?.title ?? "") ||
+    content !== (note?.content ?? "") ||
+    tone !== (note?.tone ?? "sand") ||
+    pinned !== (note?.pinned ?? false);
 
-  const save = (e: React.FormEvent) => {
+  // Mientras hay una confirmación abierta, Esc solo cierra esa confirmación
+  const setConfirm = (value: Confirm) => {
+    setConfirmState(value);
+    onLock(value !== null);
+  };
+
+  const requestClose = () => {
+    if (hasChanges) setConfirm("discard");
+    else onClose();
+  };
+  registerClose(requestClose);
+
+  const submit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!title.trim() && !content.trim()) return setError("Escribe un título o algo de texto.");
     setError(null);
-    lock(true);
+    setConfirm("save");
+  };
+
+  const save = () =>
     startTransition(async () => {
       const result = await saveNote(note?.id ?? null, { title, content, tone, pinned });
-      lock(false);
+      setConfirm(null);
       if (result.error) return setError(result.error);
       onClose();
     });
-  };
 
   const remove = () => {
     if (!note) return;
     startTransition(async () => {
       const result = await deleteNote(note.id);
-      lock(false);
-      setConfirmDelete(false);
+      setConfirm(null);
       if (result.error) return setError(result.error);
       onClose();
     });
   };
 
   const closeConfirm = useCallback(() => {
-    setConfirmDelete(false);
+    setConfirmState(null);
     onLock(false);
   }, [onLock]);
 
   return (
-    <form onSubmit={save} aria-labelledby={`${id}-title`}>
+    <form onSubmit={submit} aria-labelledby={`${id}-title`}>
       <div className="flex items-center justify-between gap-3">
         <h2 id={`${id}-title`} className="text-sm font-medium text-muted">
           {note ? "Editar nota" : "Nueva nota"}
@@ -149,10 +179,7 @@ function EditorForm({
         {note && (
           <button
             type="button"
-            onClick={() => {
-              lock(true);
-              setConfirmDelete(true);
-            }}
+            onClick={() => setConfirm("delete")}
             disabled={pending}
             aria-label="Eliminar nota"
             title="Eliminar nota"
@@ -162,7 +189,7 @@ function EditorForm({
           </button>
         )}
         <div className="ml-auto flex gap-2">
-          <button type="button" onClick={onClose} disabled={pending} className={btnSecondary}>
+          <button type="button" onClick={requestClose} disabled={pending} className={btnSecondary}>
             Cancelar
           </button>
           <button type="submit" disabled={pending} className={btnPrimary}>
@@ -173,11 +200,34 @@ function EditorForm({
       </div>
 
       <ConfirmDialog
-        open={confirmDelete}
+        open={confirm === "save"}
+        variant="confirm"
+        title={note ? "¿Guardar los cambios?" : "¿Guardar la nota?"}
+        description={note ? "La nota se actualizará con lo que escribiste." : "La nota se agregará a tu lista."}
+        confirmLabel="Guardar"
+        pending={pending}
+        onConfirm={save}
+        onClose={closeConfirm}
+      />
+      <ConfirmDialog
+        open={confirm === "delete"}
         title="¿Eliminar esta nota?"
         description="Esta acción no se puede deshacer."
         pending={pending}
         onConfirm={remove}
+        onClose={closeConfirm}
+      />
+      <ConfirmDialog
+        open={confirm === "discard"}
+        icon={LogOut}
+        title="¿Salir sin guardar?"
+        description="Tienes cambios que todavía no guardaste. Si sales ahora, se perderán."
+        confirmLabel="Salir sin guardar"
+        cancelLabel="Seguir editando"
+        onConfirm={() => {
+          closeConfirm();
+          onClose();
+        }}
         onClose={closeConfirm}
       />
     </form>

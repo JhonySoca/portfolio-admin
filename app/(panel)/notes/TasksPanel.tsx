@@ -55,6 +55,7 @@ export default function TasksPanel({ tasks, today }: { tasks: Task[]; today: str
   const [due, setDue] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [confirmClear, setConfirmClear] = useState(false);
+  const [toDelete, setToDelete] = useState<Task | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
   const pending = useMemo(() => items.filter((t) => !t.done).sort(byDue), [items]);
@@ -89,6 +90,7 @@ export default function TasksPanel({ tasks, today }: { tasks: Task[]; today: str
 
   const closeError = useCallback(() => setError(null), []);
   const closeClear = useCallback(() => setConfirmClear(false), []);
+  const closeDelete = useCallback(() => setToDelete(null), []);
 
   return (
     <section className="flex flex-col rounded-4xl bg-card p-6">
@@ -202,7 +204,7 @@ export default function TasksPanel({ tasks, today }: { tasks: Task[]; today: str
               {task.due_date && <DueChip date={task.due_date} today={today} done={task.done} />}
               <button
                 type="button"
-                onClick={() => run({ type: "delete", id: task.id }, () => deleteTask(task.id))}
+                onClick={() => setToDelete(task)}
                 disabled={task.id < 0}
                 aria-label="Eliminar tarea"
                 className="inline-flex size-8 shrink-0 items-center justify-center rounded-full text-faint transition hover:bg-rose hover:text-rose-ink sm:opacity-0 sm:group-hover:opacity-100 sm:focus-visible:opacity-100"
@@ -220,6 +222,18 @@ export default function TasksPanel({ tasks, today }: { tasks: Task[]; today: str
         </p>
       )}
 
+      <ConfirmDialog
+        open={toDelete !== null}
+        title="¿Eliminar esta tarea?"
+        description={toDelete ? `"${toDelete.title}" se eliminará. Esta acción no se puede deshacer.` : ""}
+        onConfirm={() => {
+          if (!toDelete) return;
+          const { id } = toDelete;
+          setToDelete(null);
+          run({ type: "delete", id }, () => deleteTask(id));
+        }}
+        onClose={closeDelete}
+      />
       <ConfirmDialog
         open={confirmClear}
         title="¿Borrar las tareas hechas?"

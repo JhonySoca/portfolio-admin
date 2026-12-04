@@ -8,8 +8,8 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  // Se aplica a todas las rutas excepto archivos estáticos, imágenes y /api/keep-alive
+  // Se aplica a todas las rutas excepto archivos estáticos, imágenes, íconos y /api/keep-alive
   matcher: [
-    "/((?!api/keep-alive|_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)",
+    "/((?!api/keep-alive|icon|apple-icon|_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)",
   ],
 };

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, PenLine, Plus } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import Reveal from "@/components/motion/Reveal";
-import { sections, sectionByHref, PORTFOLIO_URL, TONES } from "@/lib/sections";
+import { sections, sectionByHref, PORTFOLIO_VISIT_URL, TONES } from "@/lib/sections";
 import { mediaUrl } from "@/lib/media";
 import { formatDate, formatToday } from "@/lib/format";
 import { btnIcon, btnPrimary, btnSecondary } from "@/lib/ui";
@@ -59,7 +59,7 @@ export default async function DashboardPage() {
             <Link href="/projects/new" className={btnPrimary}>
               <Plus className="size-4" /> Nuevo proyecto
             </Link>
-            <a href={PORTFOLIO_URL} target="_blank" rel="noopener noreferrer" className={`${btnSecondary} border-transparent`}>
+            <a href={PORTFOLIO_VISIT_URL} target="_blank" rel="noopener noreferrer" className={`${btnSecondary} border-transparent`}>
               Ver portfolio <ArrowUpRight className="size-4" />
             </a>
           </div>

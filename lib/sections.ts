@@ -3,6 +3,7 @@
 import {
   Award,
   Briefcase,
+  ChartColumn,
   FolderKanban,
   HardDrive,
   Inbox,
@@ -97,6 +98,13 @@ export const sections: Section[] = [
 // Herramientas privadas del panel (no son contenido del portfolio)
 export const tools: Section[] = [
   {
+    href: "/stats",
+    label: "Estadísticas",
+    description: "Visitas de tu portfolio",
+    icon: ChartColumn,
+    tone: "mint",
+  },
+  {
     href: "/messages",
     label: "Mensajes",
     description: "Lo que te escriben desde tu portfolio",
@@ -124,3 +132,7 @@ export const sectionByHref = (href: string) => sections.find((s) => s.href === h
 // URL pública del portfolio (para el botón "Ver portfolio")
 export const PORTFOLIO_URL =
   process.env.NEXT_PUBLIC_PORTFOLIO_URL ?? "https://portfolio-5uca.vercel.app";
+
+// Enlace de los botones "Ver portfolio": ?notrack=1 marca tu navegador para que
+// tus propias visitas no se cuenten en las Estadísticas.
+export const PORTFOLIO_VISIT_URL = `${PORTFOLIO_URL}/?notrack=1`;

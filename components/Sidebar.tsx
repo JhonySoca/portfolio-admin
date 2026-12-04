@@ -8,7 +8,7 @@ import { usePathname } from "next/navigation";
 import { useCallback, useState, useTransition } from "react";
 import { ArrowUpRight, LogOut, Menu, X } from "lucide-react";
 import { motion } from "motion/react";
-import { dashboard, sections, tools, PORTFOLIO_URL, type Section } from "@/lib/sections";
+import { dashboard, sections, tools, PORTFOLIO_VISIT_URL, type Section } from "@/lib/sections";
 import { logout } from "@/app/login/actions";
 import ConfirmDialog from "@/components/ConfirmDialog";
 
@@ -105,7 +105,7 @@ export default function Sidebar({ email, badges = {} }: { email: string; badges?
 
         <div className="flex flex-col gap-1.5">
           <a
-            href={PORTFOLIO_URL}
+            href={PORTFOLIO_VISIT_URL}
             target="_blank"
             rel="noopener noreferrer"
             className={`${item} text-white/55 hover:bg-white/[0.08] hover:text-white`}

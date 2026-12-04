@@ -130,7 +130,7 @@ export default function Inbox({ messages }: { messages: Message[] }) {
                     type="button"
                     onClick={() => open(m)}
                     aria-current={active ? "true" : undefined}
-                    className={`flex w-full items-start gap-3 rounded-3xl px-3 py-3 text-left transition ${
+                    className={`flex w-full items-start gap-3 rounded-3xl px-3 py-3 text-left outline-none transition focus-visible:ring-2 focus-visible:ring-accent/30 ${
                       active ? "bg-field" : "hover:bg-field/70"
                     }`}
                   >

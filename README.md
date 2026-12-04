@@ -14,6 +14,7 @@ Los cambios se publican al instante: al guardar, el panel avisa al portfolio par
 - **Dashboard** con resumen del contenido publicado.
 - **Notas y tareas** privadas: lista de tareas con fechas límite y notas de colores que se pueden fijar (actualizaciones optimistas con `useOptimistic`).
 - **Bandeja de mensajes**: el formulario de contacto del portfolio guarda cada mensaje (además de enviarlo por correo); se leen, responden y eliminan desde el panel, con contador de no leídos. La tabla solo admite inserciones públicas con validación y límite anti-spam.
+- **Estadísticas de visitas** sin cookies ni datos personales: visitas y visitantes únicos por día, páginas más vistas, de dónde llegan, países y dispositivos. Los cálculos los hace PostgreSQL con una función (`page_view_stats`) y el panel solo recibe el resumen.
 - **Gestor de archivos**: espacio usado en Storage, qué archivos usa cada sección del portfolio y limpieza segura de los que sobran (el servidor vuelve a verificar antes de borrar).
 - **Confirmaciones propias** antes de guardar, eliminar, salir sin guardar o cerrar sesión.
 - **Interfaz responsive** con animaciones (respetan la preferencia de "reducir movimiento" del sistema).

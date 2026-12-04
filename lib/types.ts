@@ -115,3 +115,20 @@ export interface Message {
   read: boolean;
   created_at: string;
 }
+
+// Resumen que devuelve la función page_view_stats de Supabase
+export interface RankItem {
+  label: string;
+  views: number;
+}
+export interface ViewStats {
+  views: number;
+  visitors: number;
+  prev_views: number;
+  prev_visitors: number;
+  daily: { day: string; views: number; visitors: number }[];
+  pages: RankItem[];
+  referrers: RankItem[];
+  countries: RankItem[];
+  devices: RankItem[];
+}

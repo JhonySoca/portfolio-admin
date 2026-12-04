@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { motion } from "motion/react";
 
-export const RANGES = [7, 30, 90] as const;
+import { RANGES } from "./ranges";
 
 export default function RangeTabs({ current }: { current: number }) {
   return (

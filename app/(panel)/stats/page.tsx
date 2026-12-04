@@ -5,7 +5,8 @@ import Reveal from "@/components/motion/Reveal";
 import { createClient } from "@/lib/supabase/server";
 import type { RankItem, ViewStats } from "@/lib/types";
 import DailyChart from "./DailyChart";
-import RangeTabs, { RANGES } from "./RangeTabs";
+import RangeTabs from "./RangeTabs";
+import { RANGES } from "./ranges";
 
 export const metadata: Metadata = { title: "Estadísticas" };
 

@@ -33,7 +33,7 @@ function Brand({ expanded = false }: { expanded?: boolean }) {
   );
 }
 
-export default function Sidebar({ email }: { email: string }) {
+export default function Sidebar({ email, badges = {} }: { email: string; badges?: Record<string, number> }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [confirmLogout, setConfirmLogout] = useState(false);
@@ -77,8 +77,26 @@ export default function Sidebar({ email }: { email: string }) {
                       transition={{ type: "spring", stiffness: 420, damping: 34 }}
                     />
                   )}
-                  <Icon className="relative size-[18px] shrink-0" strokeWidth={active ? 2.25 : 1.75} />
+                  <span className="relative shrink-0">
+                    <Icon className="size-[18px]" strokeWidth={active ? 2.25 : 1.75} />
+                    {/* Puntito cuando la barra está cerrada */}
+                    {(badges[section.href] ?? 0) > 0 && (
+                      <span
+                        className={`absolute -right-1 -top-1 size-2 rounded-full bg-lavender ring-2 ring-ink transition-opacity ${
+                          expanded ? "opacity-0" : "group-hover/rail:opacity-0 group-focus-within/rail:opacity-0"
+                        }`}
+                      />
+                    )}
+                  </span>
                   <span className={`${label} relative ${active ? "font-medium" : ""}`}>{section.label}</span>
+                  {/* Número cuando la barra está abierta */}
+                  {(badges[section.href] ?? 0) > 0 && (
+                    <span
+                      className={`${label} relative ml-auto rounded-full bg-lavender px-2 py-0.5 text-xs font-semibold tabular-nums text-lavender-ink`}
+                    >
+                      {badges[section.href]}
+                    </span>
+                  )}
                 </Link>
               </div>
             );

@@ -5,6 +5,7 @@ import {
   Briefcase,
   FolderKanban,
   HardDrive,
+  Inbox,
   Layers,
   LayoutGrid,
   NotebookPen,
@@ -95,6 +96,13 @@ export const sections: Section[] = [
 
 // Herramientas privadas del panel (no son contenido del portfolio)
 export const tools: Section[] = [
+  {
+    href: "/messages",
+    label: "Mensajes",
+    description: "Lo que te escriben desde tu portfolio",
+    icon: Inbox,
+    tone: "lavender",
+  },
   {
     href: "/notes",
     label: "Notas y tareas",

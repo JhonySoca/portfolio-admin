@@ -33,9 +33,15 @@ export default async function PanelLayout({ children }: { children: React.ReactN
     );
   }
 
+  // Mensajes sin leer para el contador de la barra lateral (0 si la tabla aún no existe)
+  const { count: unread } = await session.supabase
+    .from("messages")
+    .select("id", { count: "exact", head: true })
+    .eq("read", false);
+
   return (
     <div className="min-h-dvh">
-      <Sidebar email={session.email} />
+      <Sidebar email={session.email} badges={{ "/messages": unread ?? 0 }} />
       <main className="lg:pl-[100px]">
         <div className="mx-auto max-w-[1280px] px-4 py-6 sm:px-6 lg:py-8 lg:pr-8">{children}</div>
       </main>

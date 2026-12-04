@@ -38,3 +38,26 @@ export function formatBytes(bytes: number): string {
   }
   return `${value.toLocaleString("es-PE", { maximumFractionDigits: value < 10 ? 1 : 0 })} ${units[unit]}`;
 }
+
+/** Hoy → "14:05" · otro día → "2 dic" · otro año → "2 dic 2025" */
+export function formatShort(iso: string): string {
+  const date = new Date(iso);
+  const day = (d: Date) => new Intl.DateTimeFormat("en-CA", { timeZone: TZ }).format(d);
+  if (day(date) === day(new Date())) {
+    return new Intl.DateTimeFormat("es-PE", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: TZ }).format(date);
+  }
+  const sameYear = day(date).slice(0, 4) === day(new Date()).slice(0, 4);
+  return new Intl.DateTimeFormat("es-PE", {
+    day: "numeric",
+    month: "short",
+    ...(sameYear ? {} : { year: "numeric" }),
+    timeZone: TZ,
+  })
+    .format(date)
+    .replace(".", "");
+}
+
+/** "miércoles, 2 de diciembre de 2026, 14:05" */
+export function formatFull(iso: string): string {
+  return new Intl.DateTimeFormat("es-PE", { dateStyle: "full", timeStyle: "short", timeZone: TZ }).format(new Date(iso));
+}
